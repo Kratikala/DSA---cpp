@@ -17,242 +17,242 @@ Auxiliary Space : O(E), due to the recursion call stack.
 Input Space : O(1), for a fixed 9x9 board.
 */
 
-# include <iostream>
-# include <vector>
-using namespace std;
+// # include <iostream>
+// # include <vector>
+// using namespace std;
 
-bool isValid(vector<vector<char>>& board, int row, int col, int digit)
-{
-    for(int c = 0; c < 9; c++)
-    {
-        if(board[row][c] == digit + '0')
-        {
-            return false;
-        }
-    }
+// bool isValid(vector<vector<char>>& board, int row, int col, int digit)
+// {
+//     for(int c = 0; c < 9; c++)
+//     {
+//         if(board[row][c] == digit + '0')
+//         {
+//             return false;
+//         }
+//     }
 
-    for(int r = 0; r < 9; r++)
-    {
-        if(board[r][col] == digit + '0')
-        {
-            return false;
-        }
-    }
+//     for(int r = 0; r < 9; r++)
+//     {
+//         if(board[r][col] == digit + '0')
+//         {
+//             return false;
+//         }
+//     }
 
-    int boxrow = (row / 3) * 3;
-    int boxcol = (col / 3) * 3;
+//     int boxrow = (row / 3) * 3;
+//     int boxcol = (col / 3) * 3;
 
-    for(int r = boxrow; r < boxrow + 3; r++)
-    {
-        for(int c = boxcol; c < boxcol + 3; c++)
-        {
-            if(board[r][c] == digit + '0')
-            {
-                return false;
-            }
-        }
-    }
+//     for(int r = boxrow; r < boxrow + 3; r++)
+//     {
+//         for(int c = boxcol; c < boxcol + 3; c++)
+//         {
+//             if(board[r][c] == digit + '0')
+//             {
+//                 return false;
+//             }
+//         }
+//     }
 
-    return true;
-}
+//     return true;
+// }
 
-bool solve(vector<vector<char>>& board, int row, int col)
-{
-    if(row == 9)
-    {
-        return true;
-    }
+// bool solve(vector<vector<char>>& board, int row, int col)
+// {
+//     if(row == 9)
+//     {
+//         return true;
+//     }
 
-    if(col == 9)
-    {
-        return solve(board, row + 1, 0);
-    }
+//     if(col == 9)
+//     {
+//         return solve(board, row + 1, 0);
+//     }
 
-    if(board[row][col] != '.')
-    {
-        return solve(board, row, col + 1);
-    }
+//     if(board[row][col] != '.')
+//     {
+//         return solve(board, row, col + 1);
+//     }
 
-    for(int digit = 1; digit <= 9; digit++)
-    {
-        if(isValid(board, row, col, digit))
-        {
-            board[row][col] = digit + '0';
+//     for(int digit = 1; digit <= 9; digit++)
+//     {
+//         if(isValid(board, row, col, digit))
+//         {
+//             board[row][col] = digit + '0';
             
-            if(solve(board, row, col + 1))
-            {
-                return true;
-            }
+//             if(solve(board, row, col + 1))
+//             {
+//                 return true;
+//             }
 
-            board[row][col] = '.';
-        }
-    }
-    return false;
-}
+//             board[row][col] = '.';
+//         }
+//     }
+//     return false;
+// }
 
-void solveSudoku(vector<vector<char>>& board)
-{
-    solve(board, 0, 0);
-}
+// void solveSudoku(vector<vector<char>>& board)
+// {
+//     solve(board, 0, 0);
+// }
 
-int main()
-{
-    vector<vector<char>> board = {
-        {'5','3','.','.','7','.','.','.','.'},
-        {'6','.','.','1','9','5','.','.','.'},
-        {'.','9','8','.','.','.','.','6','.'},
-        {'8','.','.','.','6','.','.','.','3'},
-        {'4','.','.','8','.','3','.','.','1'},
-        {'7','.','.','.','2','.','.','.','6'},
-        {'.','6','.','.','.','.','2','8','.'},
-        {'.','.','.','4','1','9','.','.','5'},
-        {'.','.','.','.','8','.','.','7','9'}
-    };
+// int main()
+// {
+//     vector<vector<char>> board = {
+//         {'5','3','.','.','7','.','.','.','.'},
+//         {'6','.','.','1','9','5','.','.','.'},
+//         {'.','9','8','.','.','.','.','6','.'},
+//         {'8','.','.','.','6','.','.','.','3'},
+//         {'4','.','.','8','.','3','.','.','1'},
+//         {'7','.','.','.','2','.','.','.','6'},
+//         {'.','6','.','.','.','.','2','8','.'},
+//         {'.','.','.','4','1','9','.','.','5'},
+//         {'.','.','.','.','8','.','.','7','9'}
+//     };
     
-    solveSudoku(board);
+//     solveSudoku(board);
     
-    for (int i = 0; i < 9; i++) 
-    {
-        for (int j = 0; j < 9; j++) 
-        {
-            cout << board[i][j] << " ";
-        }
-        cout << endl;
-    }
-}
+//     for (int i = 0; i < 9; i++) 
+//     {
+//         for (int j = 0; j < 9; j++) 
+//         {
+//             cout << board[i][j] << " ";
+//         }
+//         cout << endl;
+//     }
+// }
 
-// ---------------------------------------------------------------
+// // ---------------------------------------------------------------
 
-# include <iostream>
-# include <vector>
-using namespace std;
+// # include <iostream>
+// # include <vector>
+// using namespace std;
 
-bool isValid(vector<vector<char>>& board, int row, int col, char digit)
-{
-    for(int c = 0; c < 9; c++)
-    {
-        if(board[row][c] == digit)
-        {
-            return false;
-        }
-    }
+// bool isValid(vector<vector<char>>& board, int row, int col, char digit)
+// {
+//     for(int c = 0; c < 9; c++)
+//     {
+//         if(board[row][c] == digit)
+//         {
+//             return false;
+//         }
+//     }
 
-    for(int r = 0; r < 9; r++)
-    {
-        if(board[r][col] == digit)
-        {
-            return false;
-        }
-    }
+//     for(int r = 0; r < 9; r++)
+//     {
+//         if(board[r][col] == digit)
+//         {
+//             return false;
+//         }
+//     }
 
-    int boxrow = (row / 3) * 3;
-    int boxcol = (col / 3) * 3;
+//     int boxrow = (row / 3) * 3;
+//     int boxcol = (col / 3) * 3;
 
-    for(int r = boxrow; r < boxrow + 3; r++)
-    {
-        for(int c = boxcol; c < boxcol + 3; c++)
-        {
-            if(board[r][c] == digit)
-            {
-                return false;
-            }
-        }
-    }
+//     for(int r = boxrow; r < boxrow + 3; r++)
+//     {
+//         for(int c = boxcol; c < boxcol + 3; c++)
+//         {
+//             if(board[r][c] == digit)
+//             {
+//                 return false;
+//             }
+//         }
+//     }
 
-    return true;
-}
+//     return true;
+// }
 
-bool solveSudoku(vector<vector<char>>& board)
-{
-    int minOptions = 10;
-    int bestrow = -1;
-    int bestcol = -1;
+// bool solveSudoku(vector<vector<char>>& board)
+// {
+//     int minOptions = 10;
+//     int bestrow = -1;
+//     int bestcol = -1;
 
-    for(int i = 0; i < 9; i++)
-    {
-        for(int j = 0; j < 9; j++)
-        {
-            if(board[i][j] == '.')
-            {
-                int count = 0;
-                for(char digit = '1'; digit <= '9'; digit++)
-                {
-                    if(isValid(board, i, j, digit))
-                    {
-                        count++;
-                    }
-                }
+//     for(int i = 0; i < 9; i++)
+//     {
+//         for(int j = 0; j < 9; j++)
+//         {
+//             if(board[i][j] == '.')
+//             {
+//                 int count = 0;
+//                 for(char digit = '1'; digit <= '9'; digit++)
+//                 {
+//                     if(isValid(board, i, j, digit))
+//                     {
+//                         count++;
+//                     }
+//                 }
 
-                if (count == 0)
-                {
-                    return false;
-                }
+//                 if (count == 0)
+//                 {
+//                     return false;
+//                 }
 
-                if(count < minOptions)
-                {
-                    minOptions = count;
-                    bestrow = i;
-                    bestcol = j;
-                }
-            }
-        }
-    }
+//                 if(count < minOptions)
+//                 {
+//                     minOptions = count;
+//                     bestrow = i;
+//                     bestcol = j;
+//                 }
+//             }
+//         }
+//     }
 
-    if (bestrow == -1)
-    {
-        return true;
-    }
+//     if (bestrow == -1)
+//     {
+//         return true;
+//     }
 
-    for(char digit = '1'; digit <= '9'; digit++)
-    {
-        if(isValid(board, bestrow, bestcol, digit))
-        {
-            board[bestrow][bestcol] = digit;
+//     for(char digit = '1'; digit <= '9'; digit++)
+//     {
+//         if(isValid(board, bestrow, bestcol, digit))
+//         {
+//             board[bestrow][bestcol] = digit;
 
-            if(solveSudoku(board))
-            {
-                return true;
-            }
+//             if(solveSudoku(board))
+//             {
+//                 return true;
+//             }
 
-            board[bestrow][bestcol] = '.';
-        }
-    }
-    return false;
-}
+//             board[bestrow][bestcol] = '.';
+//         }
+//     }
+//     return false;
+// }
 
-int main()
-{
-    vector<vector<char>> board = 
-    {
-        {'5','3','.','.','7','.','.','.','.'},
-        {'6','.','.','1','9','5','.','.','.'},
-        {'.','9','8','.','.','.','.','6','.'},
-        {'8','.','.','.','6','.','.','.','3'},
-        {'4','.','.','8','.','3','.','.','1'},
-        {'7','.','.','.','2','.','.','.','6'},
-        {'.','6','.','.','.','.','2','8','.'},
-        {'.','.','.','4','1','9','.','.','5'},
-        {'.','.','.','.','8','.','.','7','9'}
-    };
+// int main()
+// {
+//     vector<vector<char>> board = 
+//     {
+//         {'5','3','.','.','7','.','.','.','.'},
+//         {'6','.','.','1','9','5','.','.','.'},
+//         {'.','9','8','.','.','.','.','6','.'},
+//         {'8','.','.','.','6','.','.','.','3'},
+//         {'4','.','.','8','.','3','.','.','1'},
+//         {'7','.','.','.','2','.','.','.','6'},
+//         {'.','6','.','.','.','.','2','8','.'},
+//         {'.','.','.','4','1','9','.','.','5'},
+//         {'.','.','.','.','8','.','.','7','9'}
+//     };
     
-    if(solveSudoku(board))
-    {
-        cout << "Sudoku Solved" << endl;
-    }
-    else
-    {
-        cout << "No solution exists" << endl;
-    }
+//     if(solveSudoku(board))
+//     {
+//         cout << "Sudoku Solved" << endl;
+//     }
+//     else
+//     {
+//         cout << "No solution exists" << endl;
+//     }
     
-    for (int i = 0; i < 9; i++) 
-    {
-        for (int j = 0; j < 9; j++) 
-        {
-            cout << board[i][j] << " ";
-        }
-        cout << endl;
-    }
-}
+//     for (int i = 0; i < 9; i++) 
+//     {
+//         for (int j = 0; j < 9; j++) 
+//         {
+//             cout << board[i][j] << " ";
+//         }
+//         cout << endl;
+//     }
+// }
 
 // ---------------------------------------------------------------
 
