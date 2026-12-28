@@ -40,7 +40,7 @@ vector<vector<int>> subsets(vector<int>& nums)
 
 int main()
 {
-    vector <int> nums = {1, 2};
+    vector <int> nums = {1, 2, 2};
 
     vector <vector<int>> answer = subsets(nums);
 
